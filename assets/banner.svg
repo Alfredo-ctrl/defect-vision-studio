@@ -1,127 +1,71 @@
-<svg width="1280" height="420" viewBox="0 0 1280 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bannerTitle bannerDesc">
-  <title id="bannerTitle">DefectVision Studio - Explainable AI Inspection</title>
-  <desc id="bannerDesc">High-tech visual banner featuring neural activation heatmaps, industrial computer vision inspection HUD, and Grad-CAM diagnostics.</desc>
+<svg width="1280" height="340" viewBox="0 0 1280 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">DefectVision Studio — Explainable AI and Grad-CAM Inspection Engine</title>
+  <desc id="desc">Architectural banner for explainable computer vision defect diagnostics using Gradient-weighted Class Activation Mapping.</desc>
   <defs>
-    <linearGradient id="bgG" x1="0" y1="0" x2="1280" y2="420" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#060913"/>
-      <stop offset="50%" stop-color="#0a1329"/>
-      <stop offset="100%" stop-color="#14092b"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060911"/>
+      <stop offset="100%" stop-color="#0B1120"/>
     </linearGradient>
-
-    <linearGradient id="neonG" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F43F5E"/>
-      <stop offset="45%" stop-color="#F59E0B"/>
-      <stop offset="75%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
-    </linearGradient>
-
-    <radialGradient id="heatCore" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1010 200) rotate(90) scale(160 220)">
-      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.85"/>
-      <stop offset="35%" stop-color="#F59E0B" stop-opacity="0.6"/>
-      <stop offset="70%" stop-color="#10B981" stop-opacity="0.3"/>
-      <stop offset="90%" stop-color="#06B6D4" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
-    </radialGradient>
-
-    <filter id="heatBlur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" stroke="#1E293B" stroke-opacity="0.35" stroke-width="1"/>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" stroke="#1E293B" stroke-opacity="0.45" stroke-width="1"/>
     </pattern>
   </defs>
 
-  <!-- Background Base -->
-  <rect width="1280" height="420" rx="28" fill="url(#bgG)"/>
-  <rect width="1280" height="420" rx="28" fill="url(#gridPattern)"/>
-  <rect x="2" y="2" width="1276" height="416" rx="26" stroke="#334155" stroke-width="1.6"/>
+  <rect width="1280" height="340" rx="12" fill="url(#bg)"/>
+  <rect width="1280" height="340" rx="12" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1278" height="338" rx="11" stroke="#1E293B" stroke-width="2"/>
 
-  <!-- Left Side: Typography and Info -->
-  <g transform="translate(70, 75)">
-    <!-- Pill Badge -->
-    <rect width="320" height="32" rx="16" fill="#0F172A" fill-opacity="0.85" stroke="#F43F5E" stroke-opacity="0.5" stroke-width="1.2"/>
-    <circle cx="18" cy="16" r="5" fill="#F43F5E">
-      <animate attributeName="opacity" values="1;0.4;1" dur="1.8s" repeatCount="indefinite"/>
-    </circle>
-    <text x="32" y="21" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#FDA4AF" letter-spacing="0.8">EXPLAINABLE AI • GRAD-CAM ENGINE</text>
+  <!-- Top Technical Bar -->
+  <line x1="0" y1="48" x2="1280" y2="48" stroke="#1E293B" stroke-width="1"/>
+  <text x="48" y="30" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#64748B" letter-spacing="1.5">SYS.ID // DEFECT-VISION-STUDIO</text>
+  <text x="1232" y="30" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#38BDF8" letter-spacing="1.5">DOMAIN // EXPLAINABLE AI (XAI) &amp; COMPUTER VISION</text>
 
-    <!-- Main Title -->
-    <text x="0" y="80" font-family="Inter, -apple-system, sans-serif" font-size="52" font-weight="900" fill="#F8FAFC" letter-spacing="-1">
-      DefectVision Studio
-    </text>
-    
-    <!-- Subtitle / Focus -->
-    <text x="0" y="118" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" font-weight="700" fill="url(#neonG)">
-      &lt; Real-Time Explainable Computer Vision &amp; Quality Inspection /&gt;
-    </text>
+  <!-- Left Column -->
+  <g transform="translate(48, 92)">
+    <text x="0" y="0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#38BDF8" letter-spacing="2">GRAD-CAM SALIENCY // FASTAPI // PYTORCH &amp; OPENCV</text>
+    <text x="0" y="48" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" font-weight="800" fill="#F8FAFC" letter-spacing="-0.8">DefectVision Studio</text>
+    <text x="0" y="84" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#94A3B8">Gradient-weighted Class Activation Mapping for spatial defect localization and deterministic quality assurance.</text>
 
-    <text x="0" y="152" font-family="Inter, -apple-system, sans-serif" font-size="15" font-weight="500" fill="#94A3B8">
-      Neural activation heatmaps, defect saliency maps, and automated assembly inspection.
-    </text>
+    <!-- Metric Specifications -->
+    <g transform="translate(0, 118)">
+      <rect x="0" y="0" width="175" height="64" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="16" y="24" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">INFERENCE LATENCY</text>
+      <text x="16" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" font-weight="800" fill="#38BDF8">12.0 ms</text>
 
-    <!-- Metrics Mini-Grid -->
-    <g transform="translate(0, 180)">
-      <rect width="130" height="58" rx="10" fill="#0F172A" stroke="#334155"/>
-      <text x="14" y="24" font-family="Inter, sans-serif" font-size="11" fill="#64748B" font-weight="600">INFERENCE</text>
-      <text x="14" y="46" font-family="'JetBrains Mono', monospace" font-size="18" fill="#38BDF8" font-weight="800">14.2 ms</text>
+      <rect x="190" y="0" width="175" height="64" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="206" y="24" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">DEFECT RECALL</text>
+      <text x="206" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" font-weight="800" fill="#10B981">99.20%</text>
 
-      <rect x="145" width="130" height="58" rx="10" fill="#0F172A" stroke="#334155"/>
-      <text x="159" y="24" font-family="Inter, sans-serif" font-size="11" fill="#64748B" font-weight="600">DEFECT RECALL</text>
-      <text x="159" y="46" font-family="'JetBrains Mono', monospace" font-size="18" fill="#10B981" font-weight="800">99.2 %</text>
+      <rect x="380" y="0" width="175" height="64" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="396" y="24" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">SALIENCY METHOD</text>
+      <text x="396" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" font-weight="800" fill="#818CF8">Grad-CAM L4</text>
 
-      <rect x="290" width="130" height="58" rx="10" fill="#0F172A" stroke="#334155"/>
-      <text x="304" y="24" font-family="Inter, sans-serif" font-size="11" fill="#64748B" font-weight="600">RESOLUTION</text>
-      <text x="304" y="46" font-family="'JetBrains Mono', monospace" font-size="18" fill="#C084FC" font-weight="800">1080p 60fps</text>
-
-      <rect x="435" width="145" height="58" rx="10" fill="#0F172A" stroke="#334155"/>
-      <text x="449" y="24" font-family="Inter, sans-serif" font-size="11" fill="#64748B" font-weight="600">HARDWARE</text>
-      <text x="449" y="46" font-family="'JetBrains Mono', monospace" font-size="18" fill="#F59E0B" font-weight="800">RPi5 + NPU</text>
+      <rect x="570" y="0" width="175" height="64" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="586" y="24" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">INTERFACES</text>
+      <text x="586" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" font-weight="800" fill="#F8FAFC">REST / CLI / Web</text>
     </g>
   </g>
 
-  <!-- Right Side: Industrial HUD & Grad-CAM Visualizer -->
-  <g transform="translate(800, 50)">
-    <!-- Inspection Viewport -->
-    <rect width="410" height="320" rx="18" fill="#0B1120" stroke="#1E293B" stroke-width="2"/>
-    
-    <!-- Camera Viewport Reticles -->
-    <path d="M 20 50 L 20 20 L 50 20" stroke="#38BDF8" stroke-width="3" fill="none"/>
-    <path d="M 390 50 L 390 20 L 360 20" stroke="#38BDF8" stroke-width="3" fill="none"/>
-    <path d="M 20 270 L 20 300 L 50 300" stroke="#38BDF8" stroke-width="3" fill="none"/>
-    <path d="M 390 270 L 390 300 L 360 300" stroke="#38BDF8" stroke-width="3" fill="none"/>
+  <!-- Right Column: Formulation & Pipeline -->
+  <g transform="translate(850, 76)">
+    <rect width="382" height="220" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="20" y="28" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#94A3B8" letter-spacing="1">GRAD-CAM COMPUTATION PIPELINE</text>
+    <line x1="20" y1="40" x2="362" y2="40" stroke="#1E293B" stroke-width="1"/>
 
-    <!-- Center Inspection Target (Simulated Casting Impeller) -->
-    <circle cx="205" cy="160" r="105" fill="#1E293B" stroke="#475569" stroke-width="3"/>
-    <circle cx="205" cy="160" r="70" fill="#0F172A" stroke="#334155" stroke-width="2"/>
-    <circle cx="205" cy="160" r="28" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
-    
-    <!-- Impeller Blades -->
-    <path d="M 205 90 C 235 110 235 130 205 132" stroke="#64748B" stroke-width="3" fill="none"/>
-    <path d="M 205 230 C 175 210 175 190 205 188" stroke="#64748B" stroke-width="3" fill="none"/>
-    <path d="M 135 160 C 155 190 175 190 177 160" stroke="#64748B" stroke-width="3" fill="none"/>
-    <path d="M 275 160 C 255 130 235 130 233 160" stroke="#64748B" stroke-width="3" fill="none"/>
+    <rect x="20" y="54" width="342" height="32" rx="4" fill="#0B1120" stroke="#334155" stroke-width="1"/>
+    <text x="32" y="74" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#38BDF8">01</text>
+    <text x="60" y="74" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#E2E8F0">Forward Pass Feature Extraction (A^k)</text>
 
-    <!-- Grad-CAM Thermal Heatmap Overlay with Gaussian Bloom -->
-    <g filter="url(#heatBlur)">
-      <!-- Hot Core (Crack detected) -->
-      <ellipse cx="245" cy="125" rx="36" ry="30" fill="url(#heatCore)"/>
-      <path d="M 235 118 Q 248 126 256 122" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
-    </g>
+    <rect x="20" y="96" width="342" height="32" rx="4" fill="#0B1120" stroke="#334155" stroke-width="1"/>
+    <text x="32" y="116" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#38BDF8">02</text>
+    <text x="60" y="116" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#E2E8F0">Global Average Pooled Gradients (alpha_k)</text>
 
-    <!-- Defect Alert Callout -->
-    <rect x="230" y="55" width="150" height="36" rx="8" fill="#EF4444" fill-opacity="0.9" stroke="#FECACA" stroke-width="1.2"/>
-    <text x="242" y="77" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="800" fill="#FFFFFF">CRACK_DEFECT: 98.7%</text>
-    <line x1="285" y1="91" x2="258" y2="114" stroke="#EF4444" stroke-width="2" stroke-dasharray="3 2"/>
+    <rect x="20" y="138" width="342" height="32" rx="4" fill="#0B1120" stroke="#334155" stroke-width="1"/>
+    <text x="32" y="158" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#818CF8">03</text>
+    <text x="60" y="158" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#E2E8F0">ReLU Linear Combination &amp; Normalization</text>
 
-    <!-- Bottom HUD Status Bar -->
-    <rect x="20" y="275" width="370" height="28" rx="6" fill="#0A0F1D" stroke="#1E293B"/>
-    <circle cx="36" cy="289" r="4" fill="#10B981"/>
-    <text x="48" y="293" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#94A3B8">STREAM: LIVE CAMERA 01 [ACTIVE]</text>
-    <text x="310" y="293" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#38BDF8">GRAD-CAM L4</text>
+    <rect x="20" y="180" width="342" height="28" rx="4" fill="#0B1120" stroke="#EF4444" stroke-opacity="0.6" stroke-width="1.2"/>
+    <text x="32" y="198" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#EF4444">04</text>
+    <text x="60" y="198" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#F8FAFC">Bilinear Upsampling &amp; Hotspot Coordinates</text>
   </g>
 </svg>

@@ -259,7 +259,7 @@
     </div>
     <div style="display: flex; gap: 1rem; align-items: center;">
       <span class="badge-live">INSPECTION ENGINE ACTIVE</span>
-      <button class="btn" onclick="exportReport()">📥 Exportar Reporte</button>
+      <button class="btn" onclick="exportReport()">EXPORT REPORT</button>
     </div>
   </header>
 
@@ -269,33 +269,33 @@
       <div class="panel-title">1. Componente Industrial</div>
       
       <div class="select-item active" onclick="selectComponent('impeller')">
-        <h4>⚙️ Impeller de Bomba</h4>
+        <h4>01 // Pump Impeller Casting</h4>
         <p>Fundición metálica automotriz / Kaggle Casting</p>
       </div>
       <div class="select-item" onclick="selectComponent('pcb')">
-        <h4>🔌 Microcontrolador PCB</h4>
+        <h4>02 // SMD Microcontroller PCB</h4>
         <p>Circuito impreso y soldadura SMD</p>
       </div>
       <div class="select-item" onclick="selectComponent('turbine')">
-        <h4>✈️ Álabe de Turbina</h4>
+        <h4>03 // Aerospace Turbine Blade</h4>
         <p>Superaleación aeroespacial / Resistencia térmica</p>
       </div>
       <div class="select-item" onclick="selectComponent('gear')">
-        <h4>🏎️ Engranaje Helicoidal</h4>
+        <h4>04 // Helical Transmission Gear</h4>
         <p>Transmisión automotriz mecanizada</p>
       </div>
 
       <div class="panel-title" style="margin-top: 0.5rem;">2. Inyección de Defecto</div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-        <button class="btn" id="btn-crack" onclick="toggleDefect('crack')">⚡ Grieta / Fisura</button>
-        <button class="btn" id="btn-porosity" onclick="toggleDefect('porosity')">🫧 Porosidad</button>
-        <button class="btn" id="btn-wear" onclick="toggleDefect('wear')">🔥 Desgaste</button>
-        <button class="btn btn-primary" id="btn-clean" onclick="clearDefects()">✨ Sin Defecto</button>
+        <button class="btn" id="btn-crack" onclick="toggleDefect('crack')">Inject Crack</button>
+        <button class="btn" id="btn-porosity" onclick="toggleDefect('porosity')">Inject Porosity</button>
+        <button class="btn" id="btn-wear" onclick="toggleDefect('wear')">Inject Wear</button>
+        <button class="btn btn-primary" id="btn-clean" onclick="clearDefects()">Nominal (Clean)</button>
       </div>
 
       <div class="panel-title" style="margin-top: 0.5rem;">3. Cargar Imagen Propia</div>
       <input type="file" id="imageUploader" accept="image/*" style="display: none;" onchange="handleUserUpload(event)" />
-      <button class="btn" onclick="document.getElementById('imageUploader').click()">📁 Subir Foto para Inspección</button>
+      <button class="btn" onclick="document.getElementById('imageUploader').click()">Upload Custom Image</button>
     </aside>
 
     <!-- PANEL CENTRAL: VIEWPORT DE INSPECCIÓN Y MAPA DE CALOR -->
@@ -339,7 +339,7 @@
       <div class="panel-title">Diagnóstico del Modelo</div>
 
       <div id="verdictBox" class="verdict-banner verdict-pass">
-        ✓ PIEZA CONFORME (OK)
+        STATUS: CONFORMING (NOMINAL)
       </div>
 
       <div class="metric-grid">
@@ -711,7 +711,7 @@
 
       if (defect) {
         verdictBox.className = 'verdict-banner verdict-fail';
-        verdictBox.innerHTML = '⚠️ NO CONFORME — DEFECTO DETECTADO';
+        verdictBox.innerHTML = 'STATUS: NON-CONFORMING (DEFECT DETECTED)';
 
         const conf = (97.8 + Math.random() * 1.8).toFixed(1);
         confidenceVal.innerText = `${conf}%`;
@@ -731,7 +731,7 @@
         barDef.style.width = `${defProb}%`;
       } else {
         verdictBox.className = 'verdict-banner verdict-pass';
-        verdictBox.innerHTML = '✓ PIEZA CONFORME (OK — APROBADA)';
+        verdictBox.innerHTML = 'STATUS: CONFORMING (NOMINAL)';
 
         const conf = (98.9 + Math.random() * 0.9).toFixed(1);
         confidenceVal.innerText = `${conf}%`;

@@ -1,5 +1,8 @@
 """
-Generates synthetic industrial test sample images using Pillow and NumPy (Zero extra dependencies)
+Genera imagenes de prueba con Pillow y NumPy.
+
+Ojo: son placeholders dibujados (circulos y lineas), no fotos reales de
+piezas. Solo sirven para probar el CLI, la API y la web.
 """
 
 from PIL import Image, ImageDraw

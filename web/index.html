@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DefectVision Studio — Explainable AI Quality Inspector</title>
+  <title>DefectVision Studio — Prototipo de inspección visual</title>
   <style>
     :root {
       --bg: #070b14;
@@ -48,9 +48,9 @@
       gap: 0.75rem;
     }
     .badge-live {
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--success);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.3);
       padding: 0.25rem 0.6rem;
       border-radius: 9999px;
       font-size: 0.75rem;
@@ -64,9 +64,9 @@
       content: "";
       width: 6px;
       height: 6px;
-      background: var(--success);
+      background: var(--warning);
       border-radius: 50%;
-      box-shadow: 0 0 8px var(--success);
+      box-shadow: 0 0 8px var(--warning);
     }
     .layout-grid {
       display: grid;
@@ -254,11 +254,11 @@
       <div style="width: 32px; height: 32px; background: linear-gradient(135deg, #38bdf8, #818cf8); border-radius: 8px; display: grid; place-items: center; font-weight: 900; color: #040914;">DV</div>
       <div>
         <h1 style="font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em;">DefectVision Studio</h1>
-        <p style="font-size: 0.75rem; color: var(--text-muted);">Explainable AI (Grad-CAM) Visual Quality Inspector • Alfredo-ctrl</p>
+        <p style="font-size: 0.75rem; color: var(--text-muted);">Prototipo de inspección visual — heurística, sin modelo • Alfredo Ramos Olivan</p>
       </div>
     </div>
     <div style="display: flex; gap: 1rem; align-items: center;">
-      <span class="badge-live">INSPECTION ENGINE ACTIVE</span>
+      <span class="badge-live">PROTOTIPO — DEMO VISUAL</span>
       <button class="btn" onclick="exportReport()">EXPORT REPORT</button>
     </div>
   </header>
@@ -267,7 +267,7 @@
     <!-- PANEL IZQUIERDO: SELECCIÓN DE COMPONENTES Y DEFECTOS -->
     <aside class="panel">
       <div class="panel-title">1. Componente Industrial</div>
-      
+
       <div class="select-item active" onclick="selectComponent('impeller')">
         <h4>01 // Pump Impeller Casting</h4>
         <p>Fundición metálica automotriz / Kaggle Casting</p>
@@ -285,12 +285,12 @@
         <p>Transmisión automotriz mecanizada</p>
       </div>
 
-      <div class="panel-title" style="margin-top: 0.5rem;">2. Inyección de Defecto</div>
+      <div class="panel-title" style="margin-top: 0.5rem;">2. Defecto simulado</div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-        <button class="btn" id="btn-crack" onclick="toggleDefect('crack')">Inject Crack</button>
-        <button class="btn" id="btn-porosity" onclick="toggleDefect('porosity')">Inject Porosity</button>
-        <button class="btn" id="btn-wear" onclick="toggleDefect('wear')">Inject Wear</button>
-        <button class="btn btn-primary" id="btn-clean" onclick="clearDefects()">Nominal (Clean)</button>
+        <button class="btn" id="btn-crack" onclick="toggleDefect('crack')">Dibujar grieta (simulada)</button>
+        <button class="btn" id="btn-porosity" onclick="toggleDefect('porosity')">Dibujar porosidad (simulada)</button>
+        <button class="btn" id="btn-wear" onclick="toggleDefect('wear')">Dibujar desgaste (simulado)</button>
+        <button class="btn btn-primary" id="btn-clean" onclick="clearDefects()">Sin defecto (limpio)</button>
       </div>
 
       <div class="panel-title" style="margin-top: 0.5rem;">3. Cargar Imagen Propia</div>
@@ -301,55 +301,45 @@
     <!-- PANEL CENTRAL: VIEWPORT DE INSPECCIÓN Y MAPA DE CALOR -->
     <section class="panel" style="padding: 1rem;">
       <div style="display: flex; justify-content: space-between; align-items: center;">
-        <span class="panel-title">Cámara de Inspección Óptica &amp; Grad-CAM</span>
-        <span style="font-size: 0.8rem; color: var(--accent); font-family: monospace;">Backbone: MobileNetV2-FineTuned</span>
+        <span class="panel-title">Cámara de inspección óptica</span>
+        <span style="font-size: 0.8rem; color: var(--accent); font-family: monospace;">Método: heurística (sin modelo)</span>
       </div>
 
       <div class="viewport-box" id="viewportContainer">
         <canvas id="inspectionCanvas" width="600" height="450"></canvas>
         <div class="hud-overlay">
           <div class="hud-tag" id="hudStatus">TARGET: IMPELLER_01</div>
-          <div class="hud-tag" style="border-color: #818cf8; color: #a5b4fc;" id="hudGradCam">GRAD-CAM: CONV5 ACTIVATION</div>
+          <div class="hud-tag" style="border-color: #818cf8; color: #a5b4fc;" id="hudGradCam">HEATMAP: heurístico (no es Grad-CAM)</div>
         </div>
       </div>
 
       <!-- CONTROLES DEL VISUALIZADOR -->
-      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; background: #0b1329; padding: 0.75rem 1rem; border-radius: 0.75rem;">
+      <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; background: #0b1329; padding: 0.75rem 1rem; border-radius: 0.75rem;">
         <div class="slider-row">
-          <label>Opacidad Grad-CAM: <span id="opacityVal">75%</span></label>
+          <label>Opacidad del heatmap: <span id="opacityVal">75%</span></label>
           <input type="range" min="0" max="100" value="75" id="opacitySlider" oninput="updateHeatmapOpacity(this.value)">
         </div>
-        <div class="slider-row">
-          <label>Sensibilidad de Detección: <span id="threshVal">85%</span></label>
-          <input type="range" min="50" max="99" value="85" id="threshSlider" oninput="updateThreshold(this.value)">
-        </div>
-        <div class="slider-row">
-          <label>Capa de Activación:</label>
-          <select id="layerSelect" style="background: #1e293b; color: white; border: 1px solid #334155; padding: 0.3rem; border-radius: 4px;" onchange="recalculateGradCam()">
-            <option value="conv5">Bottleneck (Profunda)</option>
-            <option value="conv4">Conv4 (Media)</option>
-            <option value="conv3">Conv3 (Texturas)</option>
-          </select>
-        </div>
+        <p style="font-size: 0.78rem; color: var(--text-muted);">Demo visual: sin conexión con la API las cifras son ilustrativas. Sirve la app con <code>uvicorn backend.app:app</code> para ver los valores reales de la heurística.</p>
       </div>
     </section>
 
     <!-- PANEL DERECHO: DIAGNÓSTICO Y MÉTRICAS -->
     <aside class="panel">
-      <div class="panel-title">Diagnóstico del Modelo</div>
+      <div class="panel-title">Diagnóstico (demo)</div>
+      <p id="apiStatus" style="font-size: 0.78rem; color: var(--text-muted);">API: comprobando…</p>
 
       <div id="verdictBox" class="verdict-banner verdict-pass">
-        STATUS: CONFORMING (NOMINAL)
+        STATUS: CONFORMING (NOMINAL) — SIMULACIÓN
       </div>
 
       <div class="metric-grid">
         <div class="metric-card">
-          <div class="label">Confianza</div>
-          <div class="val" id="confidenceVal" style="color: var(--success);">99.4%</div>
+          <div class="label">Puntaje (heurística)</div>
+          <div class="val" id="confidenceVal" style="color: var(--success);">—</div>
         </div>
         <div class="metric-card">
           <div class="label">Latencia</div>
-          <div class="val" id="latencyVal" style="color: var(--accent);">11.8 ms</div>
+          <div class="val" id="latencyVal" style="color: var(--accent);">—</div>
         </div>
         <div class="metric-card">
           <div class="label">Severidad</div>
@@ -357,7 +347,7 @@
         </div>
         <div class="metric-card">
           <div class="label">Foco Atención (x, y)</div>
-          <div class="val" id="focusCoord" style="font-size: 0.95rem;">(312, 224)</div>
+          <div class="val" id="focusCoord" style="font-size: 0.95rem;">(—)</div>
         </div>
       </div>
 
@@ -365,24 +355,24 @@
       <div>
         <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.2rem;">
           <span>Conforme (ok_front)</span>
-          <span id="probOkVal">99.4%</span>
+          <span id="probOkVal">—</span>
         </div>
         <div class="bar-container">
-          <div id="barOk" class="bar-fill" style="width: 99.4%; background: var(--success);"></div>
+          <div id="barOk" class="bar-fill" style="width: 0%; background: var(--success);"></div>
         </div>
 
         <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-top: 0.6rem; margin-bottom: 0.2rem;">
           <span>Defectuoso (def_front)</span>
-          <span id="probDefVal">0.6%</span>
+          <span id="probDefVal">—</span>
         </div>
         <div class="bar-container">
-          <div id="barDef" class="bar-fill" style="width: 0.6%; background: var(--danger);"></div>
+          <div id="barDef" class="bar-fill" style="width: 0%; background: var(--danger);"></div>
         </div>
       </div>
 
-      <div class="panel-title" style="margin-top: 0.5rem;">Explicabilidad Grad-CAM</div>
+      <div class="panel-title" style="margin-top: 0.5rem;">Qué muestra el heatmap</div>
       <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.4;">
-        Grad-CAM pondera los gradientes del mapa de activación final respecto a la clase defectuosa. Las zonas <strong>rojas y amarillas</strong> indican las regiones que obligaron a la red neuronal a disparar la alerta de no conformidad.
+        El heatmap es un blob gaussiano sobre la zona que marcó la heurística, no Grad-CAM: no hay red neuronal detrás, así que no explica nada de un modelo. Las zonas <strong>rojas y amarillas</strong> solo marcan dónde la heurística vio algo raro (la zona más oscura).
       </p>
     </aside>
   </main>
@@ -390,15 +380,56 @@
   <script>
     const canvas = document.getElementById('inspectionCanvas');
     const ctx = canvas.getContext('2d');
-    
+
     let currentComponent = 'impeller';
     let activeDefect = null;
     let heatmapOpacity = 0.75;
-    let threshold = 0.85;
     let userUploadedImage = null;
+    let lastCoords = null;
+
+    // Resultado de la API cuando está disponible. Sin API, la demo es solo
+    // visual y las cifras se muestran como "—".
+    let lastApiResult = null;
+    let apiState = 'unknown'; // 'connected' | 'unavailable'
 
     function init() {
+      updateApiStatus();
       renderScene();
+    }
+
+    function updateApiStatus() {
+      const el = document.getElementById('apiStatus');
+      if (apiState === 'connected') {
+        el.innerText = 'API conectada — valores reales de la heurística';
+        el.style.color = 'var(--success)';
+      } else if (apiState === 'unavailable') {
+        el.innerText = 'API no disponible — demo visual (simulación)';
+        el.style.color = 'var(--warning)';
+      } else {
+        el.innerText = 'API: comprobando…';
+        el.style.color = 'var(--text-muted)';
+      }
+    }
+
+    function sendCanvasToApi(blob) {
+      const form = new FormData();
+      form.append('file', blob, 'canvas.png');
+      fetch('/api/inspect', { method: 'POST', body: form })
+        .then((res) => {
+          if (!res.ok) throw new Error('API error');
+          return res.json();
+        })
+        .then((data) => {
+          lastApiResult = data;
+          apiState = 'connected';
+          updateApiStatus();
+          updateDiagnostics(activeDefect, lastCoords);
+        })
+        .catch(() => {
+          apiState = 'unavailable';
+          updateApiStatus();
+          updateDiagnostics(activeDefect, lastCoords);
+        });
     }
 
     function selectComponent(comp) {
@@ -426,16 +457,6 @@
       renderScene();
     }
 
-    function updateThreshold(val) {
-      threshold = val / 100;
-      document.getElementById('threshVal').innerText = `${val}%`;
-      renderScene();
-    }
-
-    function recalculateGradCam() {
-      renderScene();
-    }
-
     function handleUserUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -447,7 +468,7 @@
           currentComponent = 'custom';
           document.querySelectorAll('.select-item').forEach(el => el.classList.remove('active'));
           document.getElementById('hudStatus').innerText = `TARGET: USER_UPLOADED`;
-          activeDefect = 'crack'; // Default to analyzing uploaded image
+          activeDefect = null;
           renderScene();
         };
         img.src = e.target.result;
@@ -467,18 +488,29 @@
         drawProceduralComponent(ctx, currentComponent, w, h);
       }
 
-      // 2. Draw injected defect if present
+      // 2. Draw simulated defect if present
       let defectCoords = null;
       if (activeDefect) {
         defectCoords = drawDefect(ctx, activeDefect, currentComponent, w, h);
       }
+      lastCoords = defectCoords;
 
-      // 3. Draw Grad-CAM Attention Heatmap
-      if (heatmapOpacity > 0) {
-        drawGradCamOverlay(ctx, defectCoords, w, h, heatmapOpacity);
+      // 3. Send the canvas to the API before painting the heatmap, but only
+      // when the page is served by the backend (http). As a local file there
+      // is no API, so the demo stays a simulation.
+      if (window.location.protocol.startsWith('http')) {
+        canvas.toBlob((blob) => { if (blob) sendCanvasToApi(blob); });
+      } else if (apiState === 'unknown') {
+        apiState = 'unavailable';
+        updateApiStatus();
       }
 
-      // 4. Update HUD and Metrics
+      // 4. Draw heuristic heatmap
+      if (heatmapOpacity > 0) {
+        drawHeatmapOverlay(ctx, defectCoords, w, h, heatmapOpacity);
+      }
+
+      // 5. Update HUD and Metrics
       updateDiagnostics(activeDefect, defectCoords);
     }
 
@@ -651,7 +683,7 @@
       return null;
     }
 
-    function drawGradCamOverlay(ctx, defect, w, h, opacity) {
+    function drawHeatmapOverlay(ctx, defect, w, h, opacity) {
       const cx = defect ? defect.x : w / 2;
       const cy = defect ? defect.y : h / 2;
       const maxR = defect ? defect.radius * 2.2 : 90;
@@ -706,47 +738,51 @@
       const barOk = document.getElementById('barOk');
       const barDef = document.getElementById('barDef');
 
-      const randLatency = (10.5 + Math.random() * 3.5).toFixed(1);
-      latencyVal.innerText = `${randLatency} ms`;
+      // API conectada: cifras reales de la heurística
+      if (apiState === 'connected' && lastApiResult) {
+        const res = lastApiResult.classification;
+        const isDefect = lastApiResult.verdict === 'FAIL';
+        const conf = (res.confidence * 100).toFixed(1);
+        const okProb = (res.probabilities.ok_conforme * 100).toFixed(1);
+        const defProb = (res.probabilities.def_defectuoso * 100).toFixed(1);
 
-      if (defect) {
-        verdictBox.className = 'verdict-banner verdict-fail';
-        verdictBox.innerHTML = 'STATUS: NON-CONFORMING (DEFECT DETECTED)';
+        verdictBox.className = 'verdict-banner ' + (isDefect ? 'verdict-fail' : 'verdict-pass');
+        verdictBox.innerHTML = isDefect
+          ? 'STATUS: NON-CONFORMING (DEFECT DETECTED)'
+          : 'STATUS: CONFORMING (NOMINAL)';
 
-        const conf = (97.8 + Math.random() * 1.8).toFixed(1);
         confidenceVal.innerText = `${conf}%`;
-        confidenceVal.style.color = 'var(--danger)';
+        confidenceVal.style.color = isDefect ? 'var(--danger)' : 'var(--success)';
+        latencyVal.innerText = `${res.latency_ms} ms`;
 
-        severityVal.innerText = defect === 'crack' ? 'CRÍTICA' : (defect === 'porosity' ? 'ALTA' : 'MEDIA');
-        severityVal.style.color = 'var(--danger)';
+        severityVal.innerText = isDefect ? 'DETECTADO' : 'NINGUNA';
+        severityVal.style.color = isDefect ? 'var(--danger)' : 'var(--success)';
 
-        focusCoord.innerText = `(${coords.x}, ${coords.y})`;
-
-        const defProb = conf;
-        const okProb = (100 - conf).toFixed(1);
+        const hs = lastApiResult.hotspot_coordinate;
+        focusCoord.innerText = `(${hs[0]}, ${hs[1]})`;
 
         probOkVal.innerText = `${okProb}%`;
         probDefVal.innerText = `${defProb}%`;
         barOk.style.width = `${okProb}%`;
         barDef.style.width = `${defProb}%`;
-      } else {
-        verdictBox.className = 'verdict-banner verdict-pass';
-        verdictBox.innerHTML = 'STATUS: CONFORMING (NOMINAL)';
-
-        const conf = (98.9 + Math.random() * 0.9).toFixed(1);
-        confidenceVal.innerText = `${conf}%`;
-        confidenceVal.style.color = 'var(--success)';
-
-        severityVal.innerText = 'NINGUNA';
-        severityVal.style.color = 'var(--success)';
-
-        focusCoord.innerText = `(Nominal)`;
-
-        probOkVal.innerText = `${conf}%`;
-        probDefVal.innerText = `${(100 - conf).toFixed(1)}%`;
-        barOk.style.width = `${conf}%`;
-        barDef.style.width = `${(100 - conf).toFixed(1)}%`;
+        return;
       }
+
+      // Sin API: demo visual, sin cifras reales
+      verdictBox.className = 'verdict-banner ' + (defect ? 'verdict-fail' : 'verdict-pass');
+      verdictBox.innerHTML = defect
+        ? 'STATUS: NON-CONFORMING (DEFECTO DIBUJADO) — SIMULACIÓN'
+        : 'STATUS: CONFORMING (NOMINAL) — SIMULACIÓN';
+
+      confidenceVal.innerText = '—';
+      latencyVal.innerText = '—';
+      severityVal.innerText = defect ? 'SIMULADA' : 'NINGUNA';
+      severityVal.style.color = defect ? 'var(--danger)' : 'var(--success)';
+      focusCoord.innerText = coords ? `(${coords.x}, ${coords.y})` : '(—)';
+      probOkVal.innerText = '—';
+      probDefVal.innerText = '—';
+      barOk.style.width = '0%';
+      barDef.style.width = '0%';
     }
 
     function exportReport() {

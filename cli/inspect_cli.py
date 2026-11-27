@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-DefectVision CLI — Automated Command-Line Inspector
+DefectVision CLI — Prototype Inspector (heuristic, no trained model)
 Usage:
     python cli/inspect_cli.py --image samples/impeller_defecto_crack.png --output inspection_result.png
 """
@@ -14,7 +14,7 @@ from PIL import Image
 # Add project root to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from backend.gradcam import GradCAMExplainer
+from backend.heuristic_heatmap import HeuristicHeatmap
 from backend.model import DefectClassifier
 
 # Terminal ANSI Colors
@@ -26,14 +26,14 @@ BOLD = "\033[1m"
 RESET = "\033[0m"
 
 def main():
-    parser = argparse.ArgumentParser(description="DefectVision Studio CLI Inspector")
+    parser = argparse.ArgumentParser(description="DefectVision Studio CLI Inspector (prototype, heuristic)")
     parser.add_argument("--image", required=True, help="Path to input image file")
     parser.add_argument("--output", default="annotated_output.jpg", help="Path to save annotated inspection image")
     parser.add_argument("--alpha", type=float, default=0.6, help="Heatmap overlay opacity (0.0 - 1.0)")
     args = parser.parse_args()
 
     print(f"\n{BOLD}{CYAN}=================================================================={RESET}")
-    print(f"{BOLD}{CYAN}      DEFECTVISION STUDIO — EXPLAINABLE AI INSPECTOR             {RESET}")
+    print(f"{BOLD}{CYAN}      DEFECTVISION STUDIO — PROTOTYPE INSPECTOR (HEURISTIC)      {RESET}")
     print(f"{BOLD}{CYAN}=================================================================={RESET}\n")
 
     if not os.path.exists(args.image):
@@ -49,13 +49,13 @@ def main():
         sys.exit(1)
 
     classifier = DefectClassifier()
-    explainer = GradCAMExplainer()
+    explainer = HeuristicHeatmap()
 
-    print(f"[*] Executing neural inference...")
+    print(f"[*] Applying luminance/variance heuristic...")
     res = classifier.predict(rgb)
 
-    print(f"[*] Generating Grad-CAM activation heatmap...")
-    explanation = explainer.synthetic_explain(rgb)
+    print(f"[*] Generating heuristic heatmap...")
+    explanation = explainer.heuristic_heatmap(rgb)
 
     verdict = res["prediction"]
     conf = res["confidence"] * 100
@@ -65,21 +65,21 @@ def main():
     print("\n" + "-"*60)
     if verdict == "def_defectuoso":
         print(f"VERDICT:       {BOLD}{RED}[ FAIL ] — DEFECT DETECTED{RESET}")
-        print(f"CONFIDENCE:    {RED}{conf:.2f}%{RESET}")
-        print(f"SEVERITY:      {RED}HIGH / CRITICAL{RESET}")
+        print(f"HEURISTIC SCORE: {RED}{conf:.2f}%{RESET}")
+        print(f"SEVERITY:      {RED}n/d (the heuristic does not measure severity){RESET}")
     else:
         print(f"VERDICT:       {BOLD}{GREEN}[ PASS ] — CONFORME (OK){RESET}")
-        print(f"CONFIDENCE:    {GREEN}{conf:.2f}%{RESET}")
-        print(f"SEVERITY:      {GREEN}NONE{RESET}")
+        print(f"HEURISTIC SCORE: {GREEN}{conf:.2f}%{RESET}")
+        print(f"SEVERITY:      {GREEN}n/d{RESET}")
 
-    print(f"INFERENCE TIME:{CYAN} {latency:.2f} ms{RESET}")
-    print(f"GRAD-CAM PEAK: {YELLOW} (x={hotspot[0]}, y={hotspot[1]}){RESET}")
+    print(f"HEURISTIC TIME:{CYAN} {latency:.2f} ms{RESET}")
+    print(f"HEATMAP PEAK: {YELLOW} (x={hotspot[0]}, y={hotspot[1]}){RESET}")
     print("-"*60 + "\n")
 
     # Save output
     out_pil = Image.fromarray(explanation["annotated_image"])
     out_pil.save(args.output)
-    print(f"{GREEN}✓ Annotated Grad-CAM image successfully saved to: {args.output}{RESET}\n")
+    print(f"{GREEN}✓ Annotated image successfully saved to: {args.output}{RESET}\n")
 
 if __name__ == "__main__":
     main()

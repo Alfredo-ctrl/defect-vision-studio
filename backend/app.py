@@ -1,12 +1,13 @@
 """
-FastAPI Server for DefectVision Studio
-REST API providing real-time Explainable AI inspection & Grad-CAM overlays.
+FastAPI Server for DefectVision Studio (prototype).
+
+Clasificador por heuristica, sin modelo entrenado. API para uso local,
+no un servicio de produccion.
 """
 
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import JSONResponse, FileResponse
 import uvicorn
 import numpy as np
 import cv2
@@ -15,13 +16,15 @@ import os
 import base64
 from PIL import Image
 
-from backend.gradcam import GradCAMExplainer
+from backend.heuristic_heatmap import HeuristicHeatmap
 from backend.model import DefectClassifier
+
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
 app = FastAPI(
     title="DefectVision Studio API",
-    description="Explainable AI Quality Inspection API with Grad-CAM Saliency Maps",
-    version="1.0.0"
+    description="Prototype inspection API: heuristic classifier, no trained model",
+    version="0.2.0"
 )
 
 app.add_middleware(
@@ -33,7 +36,7 @@ app.add_middleware(
 )
 
 classifier = DefectClassifier()
-explainer = GradCAMExplainer()
+explainer = HeuristicHeatmap()
 
 WEB_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "web")
 
@@ -41,25 +44,41 @@ WEB_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "web")
 def health_check():
     return {
         "status": "healthy",
-        "engine": "DefectVision Studio XAI Engine",
-        "backbone": "MobileNetV2-EdgeINT8",
-        "gradcam_supported": True,
-        "author": "Alfredo Ramos (@Alfredo-ctrl)"
+        "engine": "DefectVision Studio (prototype)",
+        "backbone": "heuristic (no model loaded)",
+        "model_loaded": False,
+        "method": "luminance-variance heuristic",
+        "author": "Alfredo Ramos Olivan"
     }
+
+
+def validate_upload(content_type, size_bytes):
+    """Devuelve el mensaje de error si el upload no sirve, o None si esta bien."""
+    if not content_type or not content_type.startswith("image/"):
+        return "expected an image upload (content-type image/*)"
+    if size_bytes > MAX_UPLOAD_BYTES:
+        return "image too large (max 10 MB)"
+    return None
+
 
 @app.post("/api/inspect")
 async def inspect_image(file: UploadFile = File(...)):
-    contents = await file.read()
-    image = Image.open(io.BytesIO(contents)).convert("RGB")
+    contents = await file.read(MAX_UPLOAD_BYTES + 1)
+
+    error = validate_upload(file.content_type, len(contents))
+    if error:
+        status = 415 if "content-type" in error else 413
+        raise HTTPException(status_code=status, detail=error)
+
+    try:
+        image = Image.open(io.BytesIO(contents)).convert("RGB")
+    except Exception:
+        raise HTTPException(status_code=400, detail="could not decode image")
     img_np = np.array(image)
 
-    # 1. Run classifier
     pred_res = classifier.predict(img_np)
+    explanation = explainer.heuristic_heatmap(img_np)
 
-    # 2. Compute Grad-CAM Saliency Heatmap
-    explanation = explainer.synthetic_explain(img_np)
-
-    # 3. Encode result image to base64
     annotated = explanation["annotated_image"]
     annotated_bgr = cv2.cvtColor(annotated, cv2.COLOR_RGB2BGR)
     _, buffer = cv2.imencode(".jpg", annotated_bgr)
@@ -69,7 +88,7 @@ async def inspect_image(file: UploadFile = File(...)):
         "verdict": "FAIL" if pred_res["prediction"] == "def_defectuoso" else "PASS",
         "classification": pred_res,
         "hotspot_coordinate": explanation["peak_hotspot"],
-        "saliency_score": explanation["saliency_score"],
+        "method": explanation["method"],
         "overlay_base64": f"data:image/jpeg;base64,{img_b64}"
     }
 
